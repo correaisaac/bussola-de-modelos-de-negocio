@@ -100,13 +100,40 @@ A ferramenta passa por dois testes, que podem ser refeitos a qualquer momento na
 
 ---
 
+## Testes automatizados
+
+Além dos dois testes da aba **Testes**, o projeto tem 35 testes unitários que verificam os dados e o cálculo fora do navegador. Eles usam o executor de testes que já vem no Node.js (versão 18 ou mais nova), sem instalar nenhuma biblioteca.
+
+```bash
+npm test          # roda os 35 testes
+npm run demo      # mostra o cálculo do Diário de Emoções passo a passo
+npm run demo -- spotify   # o mesmo para outro exemplo: spotify, duolingo, vittude ou colab
+```
+
+Sem o npm, use `node --test` e `node tests/demonstracao.js`.
+
+Os testes carregam as seções de dados e de lógica do próprio `script.js`, sem copiar o código. Assim, eles verificam exatamente o que roda no site.
+
+| Arquivo | O que verifica |
+| --- | --- |
+| `tests/dados.test.js` | Integridade dos dados: 5 formas de quem paga, 9 de cobrança, 33 regras, 14 perguntas; toda regra é acionada por uma pergunta e tem fonte cadastrada; escala e fatores conforme o TCC |
+| `tests/calculo.test.js` | O cálculo: regras acionadas, peso pela força da evidência, sinal negativo, vetos, alertas sem efeito na nota, normalização pelo máximo, fator de combinação e notas negativas tratadas como zero |
+| `tests/casos.test.js` | Os resultados descritos no TCC: Diário de Emoções (75%, 75% e 50%), os quatro casos conhecidos (três acertos e um parcial) e o teste de sensibilidade (9 de 9 variações) |
+| `tests/equilibrio.test.js` | O ponto de equilíbrio: a conta do estudo de caso (100 clientes), o arredondamento para cima, o efeito da taxa das lojas e o caso sem margem |
+
+O arquivo `tests/carregar-bussola.js` lê o `script.js` até o início da seção **3. Interface**. Se essa seção mudar de nome, ajuste o carregador.
+
+---
+
 ## Estrutura do projeto
 
 ```
 bussola-de-modelos-de-negocio/
-├── index.html   estrutura da página
-├── styles.css   visual, tema claro e escuro, layout para celular
-└── script.js    dados, cálculo e interface
+├── index.html     estrutura da página
+├── styles.css     visual, tema claro e escuro, layout para celular
+├── script.js      dados, cálculo e interface
+├── package.json   comandos para rodar os testes e a demonstração
+└── tests/         testes unitários e demonstração passo a passo
 ```
 
 O `script.js` está dividido em três seções, de cima para baixo:
@@ -121,7 +148,7 @@ Para ajustar a ferramenta, mexa só na seção de dados. Alguns exemplos:
 
 A lógica não precisa ser tocada.
 
-O projeto usa JavaScript puro, sem frameworks nem etapa de compilação. A única dependência externa são as fontes do Google Fonts. Sem internet, a página continua funcionando com as fontes do sistema.
+O projeto usa JavaScript puro, sem frameworks nem etapa de compilação. O `package.json` serve só para os testes: o site não precisa dele. A única dependência externa são as fontes do Google Fonts. Sem internet, a página continua funcionando com as fontes do sistema.
 
 ---
 
