@@ -67,7 +67,7 @@ legend .n{font-family:var(--mono);font-size:12px;color:var(--soft);font-weight:4
 /* Mostrador */
 .dial{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 @media (max-width:920px){.dial{position:static}}
-.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .tabs button{border:0;background:none;padding:12px 14px;font-size:14px;font-weight:600;color:var(--soft);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .panel{padding:20px;max-height:calc(100vh - 120px);overflow-y:auto}

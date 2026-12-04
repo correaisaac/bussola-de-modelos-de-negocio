@@ -10,7 +10,9 @@ O projeto faz parte do Trabalho de Conclusão de Curso de Isaac, no Bacharelado 
 
 ## Como usar
 
-Não é preciso instalar nada. Basta abrir o `index.html` no navegador.
+Use direto no navegador: **https://correaisaac.github.io/bussola-de-modelos-de-negocio/**
+
+Não é preciso instalar nada. Para rodar localmente, basta abrir o `index.html` no navegador.
 
 1. Responda às perguntas da coluna da esquerda. Elas estão em três grupos: *quem usa e quem paga*, *uso, escala e custos* e *restrições*.
 2. Acompanhe o resultado na coluna da direita. Ele é recalculado a cada resposta.
