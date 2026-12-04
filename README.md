@@ -85,7 +85,15 @@ Normas não entram na soma de pontos. Elas ou impedem um modelo, ou avisam de um
 
 A ferramenta passa por dois testes, que podem ser refeitos a qualquer momento na aba **Testes**.
 
-1. **Casos conhecidos.** A Bússola é respondida como se fosse Spotify, Duolingo, Vittude e Colab. Nos quatro casos, o modelo que a empresa adota aparece entre as três primeiras recomendações. Nos quatro, ele é a primeira.
+1. **Casos conhecidos.** A Bússola é respondida como se fosse Spotify, Duolingo, Vittude e Colab, a partir de fontes públicas de cada empresa. O acerto é **Sim** quando todas as combinações do modelo adotado aparecem entre as três primeiras recomendações, **Parcial** quando só parte delas aparece e **Não** quando nenhuma aparece.
+
+   | Caso | Modelo adotado (fonte) | 1ª recomendação | Acerto |
+   | --- | --- | --- | --- |
+   | Spotify | Freemium para o usuário final (Spotify Technology S.A., 2026) | B2C · Freemium | Sim |
+   | Duolingo | Freemium para o usuário final (Duolingo, Inc., 2026) | B2C · Freemium | Sim |
+   | Vittude | Empresa paga pelo uso dos colaboradores (Mari, 2022) | B2B2C · Assinatura | Sim |
+   | Colab | Solução SaaS e assessoria técnica para órgão público (Colab Tecnologia e Serviços de Internet S.A., 2024) | B2G · Serviços | Parcial: a assinatura da solução não ficou entre as três primeiras |
+
 2. **Sensibilidade.** As respostas atuais são recalculadas com outras escalas de peso (1-2-4 e pesos iguais) e com outros valores para combinações raras (0 e 0,5), num total de 9 variações. No estudo de caso do TCC, a primeira recomendação se mantém nas 9.
 
 ---
@@ -124,9 +132,10 @@ O método se apoia principalmente em:
 - **Triantaphyllou (2000)** e **Edwards e Barron (1994):** a soma ponderada e o uso de pesos simples em decisões multicritério.
 - **Dybå e Dingsøyr (2008):** a graduação da força da evidência em engenharia de software, que é a base da escala de pesos.
 - **Tidhar e Eisenhardt (2020):** o ajuste entre o modelo de receita e a forma como o app cria valor.
+- **Franklin, Graybeal e Cooper (2019):** a fórmula do ponto de equilíbrio pela margem de contribuição.
 - **Lei nº 13.709/2018 (LGPD)**, **RDC nº 657/2022 da Anvisa**, **Lei nº 9.609/1998** e **Lei nº 10.973/2004:** os vetos e alertas.
 
-A lista completa, em formato ABNT, está na aba **Método e fontes** da ferramenta.
+A lista completa, com as 38 fontes em formato ABNT NBR 6023, está na aba **Método e fontes** da ferramenta. Cada referência é idêntica à da lista de Referências do TCC e mostra onde é usada (método, regra, caso de teste ou ponto de equilíbrio). No código, as referências ficam no objeto `FONTES` do `script.js`, e as citações curtas no objeto `CIT`: ao mudar uma referência no TCC, mude também ali.
 
 ---
 

@@ -50,52 +50,88 @@ const FATORES = {
   meio:  {nome:'rara = 0,5',           C:1, P:.5, R:.5,  X:0}
 };
 
-/* Fontes citadas pelas regras (referências do TCC). */
+/* Fontes da ferramenta: cada texto é a referência exatamente como está na lista de
+   Referências do TCC (ABNT NBR 6023). Ao mudar uma referência no TCC, mude aqui também. */
 const FONTES = {
-  appel:'APPEL, G. et al. On the monetization of mobile apps. International Journal of Research in Marketing, v. 37, n. 1, p. 93-107, 2020.',
-  apple:'APPLE. Apple announces changes to iOS in Brazil. Apple Newsroom, 18 jun. 2026.',
-  bharosa:'BHAROSA, N. The rise of GovTech: Trojan horse or blessing in disguise? A research agenda. Government Information Quarterly, v. 39, n. 3, 101692, 2022.',
-  blank:'BLANK, S. Why the lean start-up changes everything. Harvard Business Review, p. 63-72, maio 2013.',
+  anvisa:'AGÊNCIA NACIONAL DE VIGILÂNCIA SANITÁRIA (Brasil). Resolução RDC nº 657, de 24 de março de 2022. Dispõe sobre a regularização de software como dispositivo médico (Software as a Medical Device – SaMD). Diário Oficial da União, Brasília, DF, n. 61, 30 mar. 2022.',
+  appel:'APPEL, G. et al. On the monetization of mobile apps. International Journal of Research in Marketing, v. 37, n. 1, p. 93-107, 2020. DOI: 10.1016/j.ijresmar.2019.07.007.',
+  apple:'APPLE. Apple announces changes to iOS in Brazil. Apple Newsroom, 18 jun. 2026. Disponível em: https://www.apple.com/newsroom/2026/06/apple-announces-changes-to-ios-in-brazil/. Acesso em: 22 nov. 2026.',
+  bharosa:'BHAROSA, N. The rise of GovTech: Trojan horse or blessing in disguise? A research agenda. Government Information Quarterly, v. 39, n. 3, 101692, 2022. DOI: 10.1016/j.giq.2022.101692.',
+  blank:'BLANK, S. Why the lean start-up changes everything. Harvard Business Review, Boston, p. 63-72, maio 2013.',
   brasil1998:'BRASIL. Lei nº 9.609, de 19 de fevereiro de 1998. Dispõe sobre a proteção da propriedade intelectual de programa de computador, sua comercialização no País, e dá outras providências. Brasília, DF: Presidência da República, 1998.',
   brasil2004:'BRASIL. Lei nº 10.973, de 2 de dezembro de 2004. Dispõe sobre incentivos à inovação e à pesquisa científica e tecnológica no ambiente produtivo e dá outras providências. Brasília, DF: Presidência da República, 2004.',
-  lgpd:'BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD).',
-  anvisa:'AGÊNCIA NACIONAL DE VIGILÂNCIA SANITÁRIA (Brasil). Resolução RDC nº 657, de 24 de março de 2022. Dispõe sobre a regularização de software como dispositivo médico (Software as a Medical Device – SaMD). Diário Oficial da União, Brasília, DF, n. 61, 30 mar. 2022.',
-  butcher:'BUTCHER, I. Google reduz taxa de 30% para desenvolvedores. Mobile Time, 4 mar. 2026.',
-  chun:'CHUN, S.-H. Cloud services and pricing strategies for sustainable business models. Sustainability, v. 12, n. 1, 49, 2019.',
-  colab:'COLAB TECNOLOGIA E SERVIÇOS DE INTERNET S.A. Proposta de solução inovadora (CPSI). Brasília, DF: TCU, 2024.',
-  cusumano:'CUSUMANO, M. A. The changing software business: moving from products to services. Computer, v. 41, n. 1, p. 20-27, 2008.',
-  duolingo:'DUOLINGO, INC. Q3 2026 shareholder letter, 3 nov. 2026.',
-  eagle:'EAGLE, T. et al. "Money doesn\'t buy you happiness": negative consequences of using the freemium model for mental health apps. PACM HCI, v. 6, n. CSCW2, 2022.',
-  gao:'GAO, C. et al. Understanding in-app advertising issues based on large scale app review analysis. Information and Software Technology, v. 142, 106741, 2022.',
-  ghose:'GHOSE, A.; HAN, S. P. Estimating demand for mobile applications in the new economy. Management Science, v. 60, n. 6, p. 1470-1488, 2014.',
-  google:'GOOGLE. Service fees. Play Console Help, [2026].',
+  lgpd:'BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018.',
+  butcher:'BUTCHER, I. Google reduz taxa de 30% para desenvolvedores. Mobile Time, 4 mar. 2026. Disponível em: https://www.mobiletime.com.br/noticias/04/03/2026/google-play-fim-monopoli/. Acesso em: 22 nov. 2026.',
+  chun:'CHUN, S.-H. Cloud services and pricing strategies for sustainable business models: analytical and numerical approaches. Sustainability, v. 12, n. 1, 49, 2020. DOI: 10.3390/su12010049.',
+  colab:'COLAB TECNOLOGIA E SERVIÇOS DE INTERNET S.A. Proposta de solução inovadora em conformidade com o Edital nº 001/2024: licitação especial para contratação pública de solução inovadora (CPSI). Brasília, DF: TCU, 2024. Disponível em: https://sites.tcu.gov.br/cpsi/arquivos-pdf-propostas/PropostaPublica-Colab.pdf. Acesso em: 22 nov. 2026.',
+  cusumano:'CUSUMANO, M. A. The changing software business: moving from products to services. Computer, v. 41, n. 1, p. 20-27, 2008. DOI: 10.1109/MC.2008.29.',
+  duolingo:'DUOLINGO, INC. Q3 2026 shareholder letter. [S. l.]: Duolingo, 3 nov. 2026. Disponível em: https://www.sec.gov/Archives/edgar/data/0001562088/000162828026069474/q3fy26duolingo9-30x26share.htm. Acesso em: 22 nov. 2026.',
+  dyba:'DYBÅ, T.; DINGSØYR, T. Strength of evidence in systematic reviews in software engineering. In: ACM-IEEE INTERNATIONAL SYMPOSIUM ON EMPIRICAL SOFTWARE ENGINEERING AND MEASUREMENT, 2., 2008, Kaiserslautern. Proceedings [...]. New York: ACM, 2008. p. 178-187. DOI: 10.1145/1414004.1414034.',
+  eagle:'EAGLE, T. et al. "Money doesn\'t buy you happiness": negative consequences of using the freemium model for mental health apps. Proceedings of the ACM on Human-Computer Interaction, v. 6, n. CSCW2, p. 1-38, 2022. DOI: 10.1145/3555155.',
+  edwards:'EDWARDS, W.; BARRON, F. H. SMARTS and SMARTER: improved simple methods for multiattribute utility measurement. Organizational Behavior and Human Decision Processes, v. 60, n. 3, p. 306-325, 1994.',
+  franklin:'FRANKLIN, M.; GRAYBEAL, P.; COOPER, D. Principles of accounting, volume 2: managerial accounting. Houston: OpenStax, 2019. Disponível em: https://openstax.org/books/principles-managerial-accounting/pages/1-why-it-matters. Acesso em: 28 nov. 2026.',
+  gao:'GAO, C. et al. Understanding in-app advertising issues based on large scale app review analysis. Information and Software Technology, v. 142, 106741, 2022. DOI: 10.1016/j.infsof.2021.106741.',
+  ghose:'GHOSE, A.; HAN, S. P. Estimating demand for mobile applications in the new economy. Management Science, v. 60, n. 6, p. 1470-1488, 2014. DOI: 10.1287/mnsc.2014.1945.',
+  google:'GOOGLE. Service fees. Play Console Help, [2026]. Disponível em: https://support.google.com/googleplay/android-developer/answer/112622. Acesso em: 22 nov. 2026.',
   hagiu:'HAGIU, A.; WRIGHT, J. Multi-sided platforms. International Journal of Industrial Organization, v. 43, p. 162-174, 2015.',
-  huckvale:'HUCKVALE, K.; TOROUS, J.; LARSEN, M. E. Assessment of the data sharing and privacy practices of smartphone apps for depression and smoking cessation. JAMA Network Open, v. 2, n. 4, e192542, 2019.',
-  kumar:'KUMAR, V. Making "freemium" work. Harvard Business Review, maio 2014.',
-  mari:'MARI, A. Vittude levanta série A de R$ 35 mi para ajudar empresas a prever adoecimento mental. Startups, 15 mar. 2022.',
+  huckvale:'HUCKVALE, K.; TOROUS, J.; LARSEN, M. E. Assessment of the data sharing and privacy practices of smartphone apps for depression and smoking cessation. JAMA Network Open, v. 2, n. 4, e192542, 2019. DOI: 10.1001/jamanetworkopen.2019.2542.',
+  kumar:'KUMAR, V. Making "freemium" work. Harvard Business Review, maio 2014. Disponível em: https://hbr.org/2014/05/making-freemium-work. Acesso em: 14 mar. 2025.',
+  mari:'MARI, A. Vittude levanta série A de R$ 35 mi para ajudar empresas a prever adoecimento mental. Startups, 15 mar. 2022. Disponível em: https://startups.com.br/negocios/vittude-levanta-serie-a-de-r35mi-para-ajudar-empresas-a-prever-adoecimento-mental/. Acesso em: 22 nov. 2026.',
   massa:'MASSA, L.; TUCCI, C. L.; AFUAH, A. A critical assessment of business model research. Academy of Management Annals, v. 11, n. 1, p. 73-104, 2017.',
   maurya:'MAURYA, A. Running lean: iterate from plan A to a plan that works. 3. ed. Sebastopol: O\'Reilly Media, 2022.',
-  mell:'MELL, P.; GRANCE, T. The NIST definition of cloud computing. NIST SP 800-145, 2011.',
-  naggirinya:'NAGGIRINYA, A. B. et al. Enablers, obstacles, value chain and business models for private digital health business on global goods. BMC Health Services Research, v. 25, 930, 2025.',
-  numminen:'NUMMINEN, E.; SÄLLBERG, H.; WANG, S. The impact of app revenue model choices for app revenues. Economic Analysis and Policy, v. 76, p. 325-336, 2022.',
-  osterwalder:'OSTERWALDER, A.; PIGNEUR, Y. Business Model Generation. Rio de Janeiro: Alta Books, 2011.',
+  mell:'MELL, P.; GRANCE, T. The NIST definition of cloud computing. Gaithersburg: National Institute of Standards and Technology, 2011. (NIST Special Publication 800-145). DOI: 10.6028/NIST.SP.800-145.',
+  naggirinya:'NAGGIRINYA, A. B. et al. Enablers, obstacles, value chain and business models for private digital health business on global goods: a collective case study on private entrepreneurs in Uganda digital health space. BMC Health Services Research, v. 25, 930, 2025. DOI: 10.1186/s12913-025-13087-9.',
+  numminen:'NUMMINEN, E.; SÄLLBERG, H.; WANG, S. The impact of app revenue model choices for app revenues: a study of apps since their initial App Store launch. Economic Analysis and Policy, v. 76, p. 325-336, 2022. DOI: 10.1016/j.eap.2022.08.010.',
+  osterwalder:'OSTERWALDER, A.; PIGNEUR, Y. Business Model Generation – Inovação em Modelos de Negócios: um guia para visionários, inovadores e revolucionários. Rio de Janeiro: Alta Books, 2011.',
   rochet:'ROCHET, J.-C.; TIROLE, J. Platform competition in two-sided markets. Journal of the European Economic Association, v. 1, n. 4, p. 990-1029, 2003.',
-  tidhar:'TIDHAR, R.; EISENHARDT, K. M. Get rich or die trying… finding revenue model fit using machine learning and multiple cases. Strategic Management Journal, v. 41, n. 7, p. 1245-1273, 2020.',
-  spotify:'SPOTIFY TECHNOLOGY S.A. Q3 2026 update, 22 out. 2026.',
-  suarez:'SUAREZ, F. F.; CUSUMANO, M. A.; KAHL, S. J. Services and the business models of product firms. Management Science, v. 59, n. 2, p. 420-435, 2013.',
-  teece:'TEECE, D. J. Business models, business strategy and innovation. Long Range Planning, v. 43, n. 2-3, p. 172-194, 2010.',
-  tyrvainen:'TYRVÄINEN, O.; KARJALUOTO, H. Willingness to pay for freemium services. International Journal of Information Management, v. 77, 102787, 2024.',
-  weimar:'WEIMAR, S. N.; MARTJAN, R. S.; TERZIDIS, O. Business venturing in regulated markets: taxonomy and archetypes of digital health business models in the European Union. JMIR, v. 27, e65725, 2025.'
+  spotify:'SPOTIFY TECHNOLOGY S.A. Q3 2026 update. [S. l.]: Spotify, 22 out. 2026. Disponível em: https://www.sec.gov/Archives/edgar/data/0001639920/000114036126040435/ef20084028_ex99-1.htm. Acesso em: 22 nov. 2026.',
+  suarez:'SUAREZ, F. F.; CUSUMANO, M. A.; KAHL, S. J. Services and the business models of product firms: an empirical analysis of the software industry. Management Science, v. 59, n. 2, p. 420-435, 2013. DOI: 10.1287/mnsc.1120.1634.',
+  teece:'TEECE, D. J. Business models, business strategy and innovation. Long Range Planning, v. 43, n. 2-3, p. 172-194, 2010. DOI: 10.1016/j.lrp.2009.07.003.',
+  tidhar:'TIDHAR, R.; EISENHARDT, K. M. Get rich or die trying… finding revenue model fit using machine learning and multiple cases. Strategic Management Journal, v. 41, n. 7, p. 1245-1273, 2020. DOI: 10.1002/smj.3142.',
+  triantaphyllou:'TRIANTAPHYLLOU, E. Multi-criteria decision making methods: a comparative study. Boston: Springer, 2000. (Applied Optimization, v. 44).',
+  tyrvainen:'TYRVÄINEN, O.; KARJALUOTO, H. Willingness to pay for freemium services: addressing the differences between monetization strategies. International Journal of Information Management, v. 77, 102787, 2024. DOI: 10.1016/j.ijinfomgt.2024.102787.',
+  weimar:'WEIMAR, S. N.; MARTJAN, R. S.; TERZIDIS, O. Business venturing in regulated markets: taxonomy and archetypes of digital health business models in the European Union. Journal of Medical Internet Research, v. 27, e65725, 2025. DOI: 10.2196/65725.'
 };
-const CIT = { // forma curta para a interface
-  appel:'Appel et al., 2020', apple:'Apple, 2026', bharosa:'Bharosa, 2022', blank:'Blank, 2013', brasil1998:'Brasil, 1998',
-  brasil2004:'Brasil, 2004', lgpd:'Brasil, 2018', anvisa:'Agência Nacional de Vigilância Sanitária, 2022', butcher:'Butcher, 2026', chun:'Chun, 2019',
-  colab:'Colab, 2024', cusumano:'Cusumano, 2008', duolingo:'Duolingo, 2026', eagle:'Eagle et al., 2022', gao:'Gao et al., 2022',
-  ghose:'Ghose; Han, 2014', google:'Google, 2026', hagiu:'Hagiu; Wright, 2015', huckvale:'Huckvale; Torous; Larsen, 2019',
-  kumar:'Kumar, 2014', mari:'Mari, 2022', massa:'Massa; Tucci; Afuah, 2017', maurya:'Maurya, 2022', mell:'Mell; Grance, 2011',
-  naggirinya:'Naggirinya et al., 2025', numminen:'Numminen; Sällberg; Wang, 2022', osterwalder:'Osterwalder; Pigneur, 2011',
-  rochet:'Rochet; Tirole, 2003', tidhar:'Tidhar; Eisenhardt, 2020', spotify:'Spotify, 2026', suarez:'Suarez; Cusumano; Kahl, 2013',
-  teece:'Teece, 2010', tyrvainen:'Tyrväinen; Karjaluoto, 2024', weimar:'Weimar; Martjan; Terzidis, 2025'
+/* Citação curta usada na interface, na mesma forma usada no texto do TCC. */
+const CIT = {
+  anvisa:'Agência Nacional de Vigilância Sanitária, 2022',
+  appel:'Appel et al., 2020',
+  apple:'Apple, 2026',
+  bharosa:'Bharosa, 2022',
+  blank:'Blank, 2013',
+  brasil1998:'Brasil, 1998',
+  brasil2004:'Brasil, 2004',
+  lgpd:'Brasil, 2018',
+  butcher:'Butcher, 2026',
+  chun:'Chun, 2020',
+  colab:'Colab Tecnologia e Serviços de Internet S.A., 2024',
+  cusumano:'Cusumano, 2008',
+  duolingo:'Duolingo, Inc., 2026',
+  dyba:'Dybå; Dingsøyr, 2008',
+  eagle:'Eagle et al., 2022',
+  edwards:'Edwards; Barron, 1994',
+  franklin:'Franklin; Graybeal; Cooper, 2019',
+  gao:'Gao et al., 2022',
+  ghose:'Ghose; Han, 2014',
+  google:'Google, [2026]',
+  hagiu:'Hagiu; Wright, 2015',
+  huckvale:'Huckvale; Torous; Larsen, 2019',
+  kumar:'Kumar, 2014',
+  mari:'Mari, 2022',
+  massa:'Massa; Tucci; Afuah, 2017',
+  maurya:'Maurya, 2022',
+  mell:'Mell; Grance, 2011',
+  naggirinya:'Naggirinya et al., 2025',
+  numminen:'Numminen; Sällberg; Wang, 2022',
+  osterwalder:'Osterwalder; Pigneur, 2011',
+  rochet:'Rochet; Tirole, 2003',
+  spotify:'Spotify Technology S.A., 2026',
+  suarez:'Suarez; Cusumano; Kahl, 2013',
+  teece:'Teece, 2010',
+  tidhar:'Tidhar; Eisenhardt, 2020',
+  triantaphyllou:'Triantaphyllou, 2000',
+  tyrvainen:'Tyrväinen; Karjaluoto, 2024',
+  weimar:'Weimar; Martjan; Terzidis, 2025'
 };
 
 /* Regras (aba "Pesos" da planilha; Apêndice A do TCC).
@@ -216,19 +252,21 @@ const GRUPOS = [
 ];
 const PERGUNTAS = GRUPOS.flatMap(g => g.perguntas);
 
-/* Exemplos: o caso do TCC e os casos conhecidos usados no teste 1 (Seção 3.2.4).
-   "esperado" lista as combinações que a empresa de fato adota.             */
+/* Exemplos: o caso do TCC e os casos conhecidos usados no teste 1 (Seções 3.2.4 e 4.5).
+   "esperado" lista as combinações que formam o modelo que a empresa adota, segundo a fonte;
+   "modelo" descreve esse modelo em palavras. Acerto: todas as combinações entre as 3 primeiras
+   recomendações = Sim; parte delas = Parcial; nenhuma = Não.                                  */
 const EXEMPLOS = {
   diario:{nome:'Diário de Emoções (estudo de caso)', fonte:null,
     r:{usa:3,ganha:1,paga:2,hoje:1,freq:0,pub:1,custo:1,trans:2,rede:0,dados:0,custom:2,sup:1,orig:1,plat:2},
     pe:{cf:3000,preco:39,cv:3,taxa:15}},
-  spotify:{nome:'Spotify', fonte:'spotify', esperado:[['B2C','freem'],['B2C','assin'],['B2C','ads']],
+  spotify:{nome:'Spotify', fonte:'spotify', esperado:[['B2C','freem']], modelo:'Freemium: plano gratuito com anúncios e assinatura Premium',
     r:{usa:0,ganha:0,paga:1,hoje:0,freq:0,pub:0,custo:1,trans:2,rede:1,dados:3,custom:3,sup:2,orig:0,plat:2}},
-  duolingo:{nome:'Duolingo', fonte:'duolingo', esperado:[['B2C','freem'],['B2C','assin']],
+  duolingo:{nome:'Duolingo', fonte:'duolingo', esperado:[['B2C','freem']], modelo:'Freemium: versão gratuita e assinatura paga',
     r:{usa:0,ganha:0,paga:1,hoje:1,freq:0,pub:0,custo:0,trans:2,rede:1,dados:3,custom:3,sup:2,orig:0,plat:2}},
-  vittude:{nome:'Vittude (empresas)', fonte:'mari', esperado:[['B2B2C','assin']],
+  vittude:{nome:'Vittude (empresas)', fonte:'mari', esperado:[['B2B2C','assin']], modelo:'A empresa contrata e oferece terapia aos colaboradores',
     r:{usa:2,ganha:2,paga:2,hoje:0,freq:0,pub:1,custo:1,trans:2,rede:2,dados:0,custom:2,sup:2,orig:0,plat:2}},
-  colab:{nome:'Colab (governos)', fonte:'colab', esperado:[['B2G','lic'],['B2G','assin'],['B2G','serv']],
+  colab:{nome:'Colab (governos)', fonte:'colab', esperado:[['B2G','assin'],['B2G','serv']], modelo:'Solução no formato SaaS com serviço de assessoria técnica',
     r:{usa:4,ganha:4,paga:2,hoje:1,freq:2,pub:2,custo:1,trans:2,rede:1,dados:3,custom:0,sup:2,orig:0,plat:2}}
 };
 
@@ -434,7 +472,8 @@ function equilibrio(res){
     <p class="small muted">Taxas no Brasil: App Store 10% ou 21% (+5% se o pagamento for da Apple); Google Play 15% até US$ 1 milhão por ano e em assinaturas, 30% acima disso (${cite(['apple','google'])}). Fora das lojas, use a taxa do meio de pagamento.</p>
     <div class="big">${clientes === null ? '—' : fmt(clientes)}</div>
     <p>${clientes === null ? 'A margem por cliente é zero ou negativa: o preço não cobre taxas e custos variáveis.' : `clientes pagantes por mês para empatar, com margem de R$ ${fmt(margem, 2)} por cliente.`}</p>
-    <div class="formula">clientes = custos fixos ÷ (receita × (1 − taxa) − custo variável)<br>= ${fmt(pe.cf)} ÷ (${fmt(pe.preco, 2)} × ${fmt(1 - pe.taxa / 100, 2)} − ${fmt(pe.cv, 2)})</div>`;
+    <div class="formula">clientes = custos fixos ÷ (receita × (1 − taxa) − custo variável)<br>= ${fmt(pe.cf)} ÷ (${fmt(pe.preco, 2)} × ${fmt(1 - pe.taxa / 100, 2)} − ${fmt(pe.cv, 2)})</div>
+    <p class="small muted">Fórmula do ponto de equilíbrio em unidades: custos fixos divididos pela margem de contribuição por cliente (${cite(['franklin'])}). A taxa das lojas entra como custo variável, porque incide sobre cada venda.</p>`;
 }
 
 function canvas(res){
@@ -462,10 +501,15 @@ function testes(res){
   // Teste 1: casos conhecidos
   const casos = Object.entries(EXEMPLOS).filter(([, e]) => e.esperado).map(([k, e]) => {
     const r = calcular(e.r), t3 = r.top.map(t => [t.p.id, t.c.id]);
-    const acerto = e.esperado.some(([p, c]) => t3.some(([a, b]) => a === p && b === c));
-    const top1 = r.top[0] ? `${r.top[0].p.sigla} · ${r.top[0].c.nome}` : '—';
-    return `<tr><td>${e.nome}</td><td>${e.esperado.map(([p, c]) => `${PAGADORES.find(x => x.id === p).sigla} · ${COBRANCAS.find(x => x.id === c).nome}`).join('<br>')}</td>
-      <td>${top1}</td><td class="${acerto ? 'ok' : 'fail'}">${acerto ? 'Sim' : 'Não'}</td></tr>`;
+    const achadas = e.esperado.filter(([p, c]) => t3.some(([a, b]) => a === p && b === c)).length;
+    const acerto = achadas === e.esperado.length ? 'Sim' : achadas > 0 ? 'Parcial' : 'Não';
+    const top3 = r.top.map((t, i) => `${i + 1}º ${t.p.sigla} · ${t.c.nome}`).join('<br>') || '—';
+    const combos = e.esperado.map(([p, c]) => {
+      const dentro = t3.some(([a, b]) => a === p && b === c);
+      return `${PAGADORES.find(x => x.id === p).sigla} · ${COBRANCAS.find(x => x.id === c).nome}${dentro ? '' : ' <span class="muted">(fora do top 3)</span>'}`;
+    }).join('<br>');
+    return `<tr><td>${e.nome}<br><span class="muted small">${cite([e.fonte])}</span></td><td>${e.modelo}<br><span class="small">${combos}</span></td>
+      <td>${top3}</td><td class="${acerto === 'Sim' ? 'ok' : acerto === 'Parcial' ? 'warn' : 'fail'}">${acerto}</td></tr>`;
   }).join('');
   // Teste 2: sensibilidade das respostas atuais
   let sens = '<p class="muted">Responda ao diagnóstico para testar a sensibilidade.</p>';
@@ -480,17 +524,34 @@ function testes(res){
       <div class="scroll"><table><thead><tr><th>Escala</th><th>Fator rara</th><th>1ª recomendação</th><th>Resultado</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
   }
   return `<h3>Teste 1: casos conhecidos</h3>
-    <p class="muted small">A ferramenta é respondida como se fosse cada empresa. Acerto = o modelo que a empresa adota aparece entre as 3 primeiras recomendações.</p>
-    <div class="scroll"><table><thead><tr><th>Caso</th><th>Modelo adotado</th><th>1ª recomendação</th><th>No top 3?</th></tr></thead><tbody>${casos}</tbody></table></div>
-    <p class="muted small">Respostas dos casos: perfil público de cada empresa (${cite(['spotify','duolingo','mari','colab'])}), preenchidas pelo autor.</p>
+    <p class="muted small">A ferramenta é respondida como se fosse cada empresa. <strong>Sim</strong>: todas as combinações do modelo adotado aparecem entre as 3 primeiras recomendações; <strong>Parcial</strong>: só parte delas; <strong>Não</strong>: nenhuma.</p>
+    <div class="scroll"><table><thead><tr><th>Caso e fonte</th><th>Modelo adotado</th><th>3 primeiras recomendações</th><th>Acerto</th></tr></thead><tbody>${casos}</tbody></table></div>
+    <p class="muted small">As respostas de cada caso foram preenchidas pelo autor a partir das fontes indicadas.</p>
     <h3 style="margin-top:22px">Teste 2: sensibilidade</h3>
     <p class="muted small">Recalcula as respostas atuais com outras escalas de peso e outro fator para combinações raras (Seção 3.2.4).</p>${sens}`;
 }
 
+/* Onde cada fonte é usada na ferramenta: método, regras, casos de teste e ponto de equilíbrio. */
+const USO_METODO = {dyba:'escala de pesos', edwards:'pesos simples', triantaphyllou:'soma ponderada e sensibilidade'};
+const USO_EQUILIBRIO = {franklin:'fórmula', apple:'taxas da App Store', google:'taxas da Google Play', butcher:'taxas da Google Play'};
+function usosDasFontes(){
+  const usos = {};
+  const add = (k, txt) => { (usos[k] = usos[k] || []).push(txt); };
+  Object.entries(USO_METODO).forEach(([k, t]) => add(k, `Método (${t})`));
+  Object.keys(REGRAS).sort((a, b) => +a.slice(1) - +b.slice(1)).forEach(id => REGRAS[id].fontes.forEach(k => {
+    const u = usos[k] && usos[k].find(x => x.startsWith('Regras'));
+    if (u) usos[k][usos[k].indexOf(u)] = u + ', ' + id; else add(k, 'Regras ' + id);
+  }));
+  Object.values(EXEMPLOS).filter(e => e.fonte).forEach(e => add(e.fonte, `Teste (${e.nome.replace(/ \(.*\)/, '')})`));
+  Object.entries(USO_EQUILIBRIO).forEach(([k, t]) => add(k, `Ponto de equilíbrio (${t})`));
+  return usos;
+}
+
 function metodo(){
-  const usadas = [...new Set([...Object.values(REGRAS).flatMap(r => r.fontes), ...Object.values(EXEMPLOS).map(e => e.fonte).filter(Boolean)])].sort((a, b) => FONTES[a].localeCompare(FONTES[b], 'pt-BR'));
+  const usos = usosDasFontes();
+  const chaves = Object.keys(usos).sort((a, b) => FONTES[a].localeCompare(FONTES[b], 'pt-BR'));
   return `<h3>Como a recomendação é calculada</h3>
-    <p>A escolha é tratada como decisão multicritério e resolvida por <strong>soma ponderada</strong>. Cada resposta aciona regras tiradas da literatura, e o peso de cada regra depende do tipo de evidência que a sustenta.</p>
+    <p>A escolha é tratada como decisão multicritério e resolvida por <strong>soma ponderada</strong> (${cite(['triantaphyllou'])}). Cada resposta aciona regras tiradas da literatura, e o peso de cada regra depende do tipo de evidência que a sustenta (${cite(['dyba'])}).</p>
     <div class="scale">
       <b>Forte</b><span>Estudo empírico com dados de aplicativos ou meta-análise</span><span class="p">3</span>
       <b>Moderada</b><span>Revisão de literatura ou concordância entre vários autores</span><span class="p">2</span>
@@ -500,9 +561,10 @@ function metodo(){
     </div>
     <div class="formula">nota = ( pontos de quem paga ÷ maior valor da dimensão<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ pontos da cobrança ÷ maior valor da dimensão ) × fator de combinação</div>
     <p class="small muted">Dividir pelo maior valor de cada dimensão evita que a dimensão com mais perguntas domine. A nota máxima é 2, exibida como 100%. Notas negativas viram zero.</p>
-    <p class="small muted">Os pesos traduzem evidência em números por decisão do autor, apoiada em Triantaphyllou (2000), Edwards e Barron (1994) e Dybå e Dingsøyr (2008). A aba Testes verifica se a conclusão depende dessa escolha.</p>
-    <h3 style="margin-top:22px">Fontes das regras</h3>
-    <ol class="refs">${usadas.map(k => `<li>${esc(FONTES[k])}</li>`).join('')}</ol>`;
+    <p class="small muted">Pesos simples, tirados só da ordem de importância, dão resultados próximos aos de métodos mais complexos (${cite(['edwards'])}). A aba Testes verifica se a conclusão depende dessa escolha.</p>
+    <h3 style="margin-top:22px">Referências</h3>
+    <p class="small muted">${chaves.length} fontes, em ordem alfabética e no formato da ABNT NBR 6023, iguais às Referências do TCC. Abaixo de cada uma, onde ela é usada na ferramenta.</p>
+    <ol class="refs">${chaves.map(k => `<li>${esc(FONTES[k])}<br><span class="small muted">${usos[k].join(' · ')}</span></li>`).join('')}</ol>`;
 }
 
 /* Aba Regras: lista completa das regras, com o que aciona cada uma */
