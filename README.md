@@ -98,6 +98,28 @@ A ferramenta passa por dois testes, que podem ser refeitos a qualquer momento na
 
 2. **Sensibilidade.** As respostas atuais são recalculadas com outras escalas de peso (1-2-4 e pesos iguais) e com outros valores para combinações raras (0 e 0,5), num total de 9 variações. No estudo de caso do TCC, a primeira recomendação se mantém nas 9.
 
+### Como rodar os dois testes
+
+**No navegador**, sem instalar nada:
+
+1. Abra a ferramenta (pelo link acima ou pelo `index.html`).
+2. Para o teste de sensibilidade, escolha **Diário de Emoções (estudo de caso)** no seletor **Exemplo**, no topo da página. Esse teste usa as respostas que estiverem preenchidas, então também funciona com as respostas do seu próprio app.
+3. Abra a aba **Testes**. O **Teste 1** mostra o quadro dos casos conhecidos, e o **Teste 2**, as 9 variações da sensibilidade. Os dois são recalculados na hora.
+
+**No terminal**, com o Node.js 18 ou mais novo, dentro da pasta do projeto:
+
+```bash
+npm run test:casos           # teste 1: Spotify, Duolingo, Vittude e Colab
+npm run test:sensibilidade   # teste 2: as 9 variações para o Diário de Emoções
+```
+
+Cada linha marcada com ✔ é um caso que deu o resultado descrito no TCC. Para ver as contas de um caso, use `npm run demo -- spotify` (ou `duolingo`, `vittude`, `colab`). Sem o npm, use:
+
+```bash
+node --test --test-name-pattern="Spotify|Duolingo|Vittude|Colab" tests/casos.test.js
+node --test --test-name-pattern="sensibilidade" tests/casos.test.js
+```
+
 ---
 
 ## Testes automatizados
@@ -105,7 +127,7 @@ A ferramenta passa por dois testes, que podem ser refeitos a qualquer momento na
 Além dos dois testes da aba **Testes**, o projeto tem 35 testes unitários que verificam os dados e o cálculo fora do navegador. Eles usam o executor de testes que já vem no Node.js (versão 18 ou mais nova), sem instalar nenhuma biblioteca.
 
 ```bash
-npm test          # roda os 35 testes
+npm test          # roda os 35 testes, incluindo os dois testes de validação
 npm run demo      # mostra o cálculo do Diário de Emoções passo a passo
 npm run demo -- spotify   # o mesmo para outro exemplo: spotify, duolingo, vittude ou colab
 ```

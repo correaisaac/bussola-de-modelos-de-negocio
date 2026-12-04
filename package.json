@@ -4,6 +4,8 @@
   "description": "Ferramenta de apoio à escolha do modelo de negócio de aplicações móveis (TCC, UFOPA).",
   "scripts": {
     "test": "node --test --test-reporter=spec",
+    "test:casos": "node --test --test-reporter=spec --test-name-pattern=\"Spotify|Duolingo|Vittude|Colab\" tests/casos.test.js",
+    "test:sensibilidade": "node --test --test-reporter=spec --test-name-pattern=sensibilidade tests/casos.test.js",
     "demo": "node tests/demonstracao.js"
   },
   "engines": {
